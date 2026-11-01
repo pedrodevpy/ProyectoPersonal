@@ -24,6 +24,7 @@
 	<!-- Evita el parpadeo de tema/idioma antes de cargar el CSS -->
 	<script>
 		(function () {
+			document.documentElement.classList.add('js');
 			try {
 				var t = localStorage.getItem('theme');
 				if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
@@ -104,10 +105,10 @@
 					<span data-i18n="hero.eyebrow">Cúcuta, Colombia · Disponible para trabajo remoto</span>
 				</p>
 
-				<h1 class="reveal-lines">
-					<span class="line"><span data-i18n="hero.l1">Construyo</span></span>
-					<span class="line"><span style="--d:.1s" data-i18n="hero.l2">Experiencias</span></span>
-					<span class="line is-accent"><span style="--d:.2s" data-i18n="hero.l3">Digitales.</span></span>
+				<h1>
+					<span class="hero__line" data-splitflap data-sf-steps="5" data-sf-step="64" data-sf-stagger="52" data-i18n="hero.l1">Construyo</span>
+					<span class="hero__line" data-splitflap data-sf-steps="5" data-sf-step="64" data-sf-stagger="52" data-sf-delay="260" data-i18n="hero.l2">Experiencias</span>
+					<span class="hero__line is-accent" data-splitflap data-sf-steps="5" data-sf-step="64" data-sf-stagger="52" data-sf-delay="520" data-i18n="hero.l3">Digitales.</span>
 				</h1>
 
 				<p class="hero__id reveal" style="--d:.35s">Pedro Alejandro Molina Ortiz</p>
@@ -144,7 +145,7 @@
 					<span class="section-index" aria-hidden="true">01</span>
 					<div>
 						<span class="label section-kicker" data-i18n="about.kicker">Quién soy</span>
-						<h2 data-i18n="about.h2">Sobre mí</h2>
+						<h2 data-splitflap data-i18n="about.h2">Sobre mí</h2>
 					</div>
 				</header>
 
@@ -210,7 +211,7 @@
 					<span class="section-index" aria-hidden="true">02</span>
 					<div>
 						<span class="label section-kicker" data-i18n="stack.kicker">Herramientas</span>
-						<h2 data-i18n="stack.h2">Stack tecnológico</h2>
+						<h2 data-splitflap data-i18n="stack.h2">Stack tecnológico</h2>
 						<p data-i18n="stack.p">Lo que uso para construir: del modelo de datos al despliegue.</p>
 					</div>
 				</header>
@@ -263,7 +264,7 @@
 					<span class="section-index" aria-hidden="true">03</span>
 					<div>
 						<span class="label section-kicker" data-i18n="proj.kicker">Trabajo</span>
-						<h2 data-i18n="proj.h2">Proyectos destacados</h2>
+						<h2 data-splitflap data-i18n="proj.h2">Proyectos destacados</h2>
 						<p data-i18n="proj.p">Trabajo real que combina desarrollo web, backend, datos y APIs.</p>
 					</div>
 				</header>
@@ -372,7 +373,7 @@
 					<span class="section-index" aria-hidden="true">04</span>
 					<div>
 						<span class="label section-kicker" data-i18n="exp.kicker">Trayectoria</span>
-						<h2 data-i18n="exp.h2">Experiencia profesional</h2>
+						<h2 data-splitflap data-i18n="exp.h2">Experiencia profesional</h2>
 					</div>
 				</header>
 
@@ -426,7 +427,7 @@
 					<span class="section-index" aria-hidden="true">05</span>
 					<div>
 						<span class="label section-kicker" data-i18n="edu.kicker">Formación</span>
-						<h2 data-i18n="edu.h2">Educación</h2>
+						<h2 data-splitflap data-i18n="edu.h2">Educación</h2>
 					</div>
 				</header>
 
@@ -447,7 +448,7 @@
 					<span class="section-index" aria-hidden="true">06</span>
 					<div>
 						<span class="label section-kicker" data-i18n="contact.kicker">Hablemos</span>
-						<h2 data-i18n="contact.h2">Contacto</h2>
+						<h2 data-splitflap data-i18n="contact.h2">Contacto</h2>
 						<p data-i18n="contact.p">¿Tienes un proyecto o una vacante? Escríbeme y conversemos.</p>
 					</div>
 				</header>
@@ -499,6 +500,7 @@
 	</footer>
 
 	<script src="assets/js/i18n.js"></script>
+	<script src="assets/js/splitflap.js"></script>
 	<script src="assets/js/main.js"></script>
 </body>
 </html>

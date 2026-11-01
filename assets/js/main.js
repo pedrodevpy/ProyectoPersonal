@@ -73,7 +73,11 @@
 		root.setAttribute('lang', lang);
 		i18nNodes.forEach(function (el) {
 			var key = el.getAttribute('data-i18n');
-			if (t[key] != null) el.textContent = t[key];
+			if (t[key] == null) return;
+			// Un titular con placas se repone por su controlador, que vuelve
+			// a medir y a girar; asignarle textContent destruiría el panel.
+			if (el.__sf) el.__sf.setText(t[key]);
+			else el.textContent = t[key];
 		});
 		document.title = t['meta.title'] || dict.es['meta.title'];
 		if (metaDesc) metaDesc.setAttribute('content', t['meta.description'] || dict.es['meta.description']);
@@ -174,7 +178,7 @@
 	   con las transiciones todavía congeladas.
 	   --------------------------------------------------------------------- */
 
-	var reveals = document.querySelectorAll('.reveal, .reveal-clip, .reveal-lines, .hero__art');
+	var reveals = document.querySelectorAll('.reveal, .reveal-clip, .hero__art');
 	var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 	function showAll() {
@@ -199,6 +203,7 @@
 
 	function unlock() {
 		body.classList.remove('is-preload');
+		if (window.SplitFlap) window.SplitFlap.init(document);
 		// Siguiente fotograma: las transiciones ya están activas.
 		window.requestAnimationFrame(startReveals);
 	}

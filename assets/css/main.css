@@ -229,15 +229,6 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .reveal-right { transform: translateX(32px); }
 .reveal-left.is-visible, .reveal-right.is-visible { transform: none; }
 
-/* Revelado por línea: la máscara recorta y el interior sube */
-.line { display: block; overflow: hidden; padding-right: 0.08em; margin-right: -0.08em; }
-.line > span {
-	display: block;
-	transform: translateY(104%);
-	transition: transform 1s var(--ease) var(--d, 0s);
-}
-.line.is-visible > span, .is-visible .line > span { transform: none; }
-
 /* Revelado por clip-path, para las previsualizaciones de proyecto.
    El recorte se aplica a la imagen y no al contenedor: Chrome calcula la
    intersección sobre la caja ya recortada, y un contenedor con área cero
@@ -500,6 +491,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 	text-transform: uppercase;
 	text-wrap: initial;
 }
+.hero__line { display: block; }
 .hero h1 .is-accent { color: var(--accent); }
 
 .hero__id {
@@ -1110,6 +1102,120 @@ a.project-media:hover::after { opacity: 0; }
 }
 
 /* ==========================================================================
+   Split-flap — placas mecánicas en los titulares
+
+   Cada carácter es una celda del ancho exacto de su avance tipográfico, con
+   una placa dividida por la mitad. Las dos hojas giran sobre su propio eje
+   horizontal; el resto del titular conserva su tipografía, su color y su
+   posición de línea base, así que el efecto se monta sobre el diseño en vez
+   de sustituirlo por tarjetas.
+   ========================================================================== */
+
+/* Hasta que el módulo monta las placas el titular se oculta sin perder su
+   hueco. Sin JS la clase `js` no existe y el texto se ve con normalidad.
+   La animación es el seguro: si el módulo nunca llegara a montar, a los
+   tres segundos el titular aparece igualmente con su texto original. */
+html.js [data-splitflap]:not(.sf-on) {
+	visibility: hidden;
+	animation: sf-failsafe 1ms linear 3s forwards !important;
+}
+@keyframes sf-failsafe { to { visibility: visible; } }
+
+/* Fondo de las hojas: tiene que coincidir con el de su sección para que la
+   placa que cae tape de verdad a la que hay debajo. */
+.sf-on { --sf-bg: var(--bg); }
+.section--surface .sf-on { --sf-bg: var(--surface); }
+.contact .sf-on { --sf-bg: var(--accent); }
+
+.sf-sr {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	margin: -1px;
+	padding: 0;
+	overflow: hidden;
+	clip: rect(0 0 0 0);
+	clip-path: inset(50%);
+	white-space: nowrap;
+	border: 0;
+}
+
+.sf-board { display: inline; }
+
+.sf-c {
+	position: relative;
+	display: inline-block;
+	width: var(--w);
+	height: var(--sf-lh);
+	line-height: var(--sf-lh);
+	vertical-align: top;
+}
+.sf-c-gap::after { display: none; }
+
+/* Separación entre placas: una línea del color del fondo que parte el
+   carácter por la mitad, como la junta del panel físico. */
+.sf-c::after {
+	content: '';
+	position: absolute;
+	left: 0;
+	right: 0;
+	top: calc(var(--sf-pt) + var(--sf-ph) / 2);
+	height: max(1px, 0.016em);
+	margin-top: calc(max(1px, 0.016em) * -0.5);
+	background: var(--sf-bg);
+}
+
+.sf-p {
+	position: absolute;
+	left: 0;
+	right: 0;
+	top: var(--sf-pt);
+	height: var(--sf-ph);
+	perspective: calc(var(--sf-ph) * 2.6);
+	transform-style: preserve-3d;
+}
+
+.sf-h {
+	position: absolute;
+	left: 0;
+	right: 0;
+	height: calc(var(--sf-ph) / 2);
+	overflow: hidden;
+	-webkit-backface-visibility: hidden;
+	backface-visibility: hidden;
+}
+.sf-h-t { top: 0; }
+.sf-h-b { top: calc(var(--sf-ph) / 2); }
+
+/* El glifo se dibuja en una caja del alto de la línea, desplazada para que
+   su línea base caiga exactamente donde caería la del texto normal. */
+.sf-g {
+	position: absolute;
+	left: 0;
+	width: 100%;
+	height: var(--sf-lh);
+	line-height: var(--sf-lh);
+	text-align: center;
+	white-space: pre;
+}
+.sf-h-t > .sf-g { top: calc(var(--sf-pt) * -1); }
+.sf-h-b > .sf-g { top: calc((var(--sf-pt) + var(--sf-ph) / 2) * -1); }
+
+/* Hojas giratorias */
+.sf-l {
+	display: none;
+	background: var(--sf-bg);
+	will-change: transform;
+}
+.sf-l-t { transform-origin: 50% 100%; }
+.sf-l-b { transform-origin: 50% 0%; }
+
+/* La hoja se apaga conforme se aleja del plano. La sombra se aplica al
+   glifo y no a la hoja entera: un velo sobre el rectángulo completo
+   dibujaría una caja más oscura que el fondo de la sección. */
+.sf-l .sf-g { filter: brightness(calc(1 - var(--s, 0))); }
+
+/* ==========================================================================
    Accesibilidad / preferencias
    ========================================================================== */
 
@@ -1122,16 +1228,15 @@ a.project-media:hover::after { opacity: 0; }
 	}
 	.reveal, .reveal-left, .reveal-right { opacity: 1; transform: none; }
 	.reveal-clip > img, .reveal-clip-rtl > img { clip-path: none; }
-	.line > span { transform: none; }
+	.sf-l { display: none !important; }
 	.art-block { opacity: 1 !important; transform: none !important; }
 	.section-head::before, .art-rule { transform: none; }
 }
 
 @media print {
-	#header, .hero__art, .skip-link { display: none; }
+	#header, .hero__art, .skip-link, .sf-l { display: none; }
 	.reveal, .reveal-left, .reveal-right { opacity: 1; transform: none; }
 	.reveal-clip > img, .reveal-clip-rtl > img { clip-path: none; }
-	.line > span { transform: none; }
 	body { background: #fff; color: #000; }
 	.contact { background: #fff; color: #000; }
 	.contact-row, .contact-row__value { color: #000; }
