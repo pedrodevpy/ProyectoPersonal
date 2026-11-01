@@ -561,20 +561,23 @@ button { font: inherit; color: inherit; cursor: pointer; }
 }
 .hero__art.is-visible .art-block { opacity: 1; transform: none; }
 
-/* Monograma sobredimensionado. `difference` lo invierte sobre el bloque
-   rojo y lo mantiene legible sobre la superficie oscura. */
-.art-mono {
+/* Retrato: una placa que cabalga sobre el bloque rojo y el contorneado,
+   en el mismo sitio que ocupaba el monograma. En blanco y negro para no
+   sacar un cuarto color a una paleta de tres. */
+.art-portrait {
 	position: absolute;
+	z-index: 2;
+	left: 29%;
+	/* Centrada en vertical: así la junta de la placa cae justo sobre la
+	   regla roja del panel y el pliegue del mecanismo continúa la línea. */
 	top: 50%;
-	left: 50%;
-	transform: translate(-50%, -50%);
-	font-family: var(--font-display);
-	font-size: clamp(5rem, 13vw, 11rem);
-	font-weight: var(--weight-bold);
-	letter-spacing: -0.06em;
-	line-height: 1;
-	color: #ffffff;
-	pointer-events: none;
+	transform: translateY(-50%);
+	width: 41%;
+	aspect-ratio: 4 / 5;
+	--sf-plate: #222222;
+}
+.art-portrait img {
+	filter: grayscale(1) contrast(1.08);
 }
 
 .art-label {
@@ -1052,8 +1055,9 @@ a.project-media:hover::after { opacity: 0; }
 }
 
 @media (max-width: 1023px) {
-	.hero__art { aspect-ratio: 16 / 10; min-height: 0; }
+	.hero__art { aspect-ratio: 4 / 3; min-height: 0; }
 	.art-label { display: none; }
+	.art-portrait { left: 32%; width: 36%; }
 }
 
 @media (max-width: 900px) {
@@ -1115,7 +1119,8 @@ a.project-media:hover::after { opacity: 0; }
    hueco. Sin JS la clase `js` no existe y el texto se ve con normalidad.
    La animación es el seguro: si el módulo nunca llegara a montar, a los
    tres segundos el titular aparece igualmente con su texto original. */
-html.js [data-splitflap]:not(.sf-on) {
+html.js [data-splitflap]:not(.sf-on),
+html.js [data-splitflap-panel]:not(.sfp-on) {
 	visibility: hidden;
 	animation: sf-failsafe 1ms linear 3s forwards !important;
 }
@@ -1160,8 +1165,8 @@ html.js [data-splitflap]:not(.sf-on) {
 	left: 0;
 	right: 0;
 	top: calc(var(--sf-pt) + var(--sf-ph) / 2);
-	height: max(1px, 0.016em);
-	margin-top: calc(max(1px, 0.016em) * -0.5);
+	height: 1px;
+	margin-top: -0.5px;
 	background: var(--sf-bg);
 }
 
@@ -1201,6 +1206,65 @@ html.js [data-splitflap]:not(.sf-on) {
 .sf-h-t > .sf-g { top: calc(var(--sf-pt) * -1); }
 .sf-h-b > .sf-g { top: calc((var(--sf-pt) + var(--sf-ph) / 2) * -1); }
 
+/* --- Placa suelta con imagen --------------------------------------------
+   Misma mecánica que una celda de texto, pero las cuatro caras son la
+   imagen y el reverso es una placa lisa. Aquí la sombra sí cubre la hoja
+   entera: es una placa física con su propia superficie, no una letra
+   recortada sobre el fondo de la sección. */
+
+.sfp-on { position: relative; }
+
+.sfp {
+	position: absolute;
+	inset: 0;
+	perspective: 900px;
+	transform-style: preserve-3d;
+}
+.sfp-h {
+	position: absolute;
+	left: 0;
+	right: 0;
+	height: 50%;
+	overflow: hidden;
+	background: var(--sf-plate, #222222);
+	-webkit-backface-visibility: hidden;
+	backface-visibility: hidden;
+}
+.sfp-h-t { top: 0; }
+.sfp-h-b { top: 50%; }
+
+/* La cara ocupa el alto completo de la placa dentro de media placa. */
+.sfp-f { position: absolute; left: 0; width: 100%; height: 200%; }
+.sfp-h-t > .sfp-f { top: 0; }
+.sfp-h-b > .sfp-f { top: -100%; }
+.sfp-f img { width: 100%; height: 100%; object-fit: cover; }
+.sfp-f.is-blank img { visibility: hidden; }
+
+.sfp-l { display: none; will-change: transform; }
+.sfp-l-t { transform-origin: 50% 100%; }
+.sfp-l-b { transform-origin: 50% 0%; }
+.sfp-l::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+	background: #000000;
+	opacity: var(--s, 0);
+	pointer-events: none;
+}
+
+/* Junta entre las dos placas: un filo fino se lee como el pliegue del
+   mecanismo; una barra gruesa, como un corte. */
+.sfp-on::after {
+	content: '';
+	position: absolute;
+	left: 0;
+	right: 0;
+	top: 50%;
+	height: 1px;
+	background: rgba(0, 0, 0, 0.55);
+	z-index: 3;
+}
+
 /* Hojas giratorias */
 .sf-l {
 	display: none;
@@ -1228,13 +1292,13 @@ html.js [data-splitflap]:not(.sf-on) {
 	}
 	.reveal, .reveal-left, .reveal-right { opacity: 1; transform: none; }
 	.reveal-clip > img, .reveal-clip-rtl > img { clip-path: none; }
-	.sf-l { display: none !important; }
+	.sf-l, .sfp-l { display: none !important; }
 	.art-block { opacity: 1 !important; transform: none !important; }
 	.section-head::before, .art-rule { transform: none; }
 }
 
 @media print {
-	#header, .hero__art, .skip-link, .sf-l { display: none; }
+	#header, .hero__art, .skip-link, .sf-l, .sfp-l { display: none; }
 	.reveal, .reveal-left, .reveal-right { opacity: 1; transform: none; }
 	.reveal-clip > img, .reveal-clip-rtl > img { clip-path: none; }
 	body { background: #fff; color: #000; }

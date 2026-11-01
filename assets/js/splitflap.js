@@ -11,6 +11,10 @@
 
 	Uso:   <h2 data-splitflap>Proyectos</h2>
 
+	Una placa suelta con una imagen dentro gira con el mismo mecanismo:
+	       <div data-splitflap-panel><img src="..." alt="..."></div>
+	Arranca en blanco, da un par de aletazos y descubre la imagen.
+
 	Ajustes por elemento (atributos data):
 	  data-sf-steps    caracteres intermedios antes del definitivo (3)
 	  data-sf-step     duración de cada giro, en ms (70)
@@ -409,6 +413,139 @@
 	};
 
 	/* ---------------------------------------------------------------------
+	   Placa suelta: una sola celda cuyas caras son una imagen
+
+	   Mismo mecanismo y mismo easing que los titulares, pero en vez de
+	   caracteres alterna entre la placa en blanco y la imagen: unos
+	   aletazos y la descubre.
+	   --------------------------------------------------------------------- */
+
+	function PanelController(el) {
+		this.el = el;
+		this.opts = readOpts(el);
+		this.played = false;
+		this.t0 = 0;
+		this.build();
+	}
+
+	PanelController.prototype.build = function () {
+		var el = this.el;
+		var img = el.querySelector('img');
+		if (!img) return;
+
+		var panel = span('sfp');
+		var parts = [
+			span('sfp-h sfp-h-t'),
+			span('sfp-h sfp-h-b'),
+			span('sfp-h sfp-h-t sfp-l sfp-l-t'),
+			span('sfp-h sfp-h-b sfp-l sfp-l-b')
+		];
+		var faces = [];
+		for (var i = 0; i < parts.length; i++) {
+			var face = span('sfp-f is-blank');
+			// La primera cara se queda con la imagen original para no
+			// duplicar la descarga ni perder su texto alternativo.
+			face.appendChild(i === 0 ? img : img.cloneNode(true));
+			parts[i].appendChild(face);
+			panel.appendChild(parts[i]);
+			faces.push(face);
+		}
+		el.appendChild(panel);
+		el.classList.add('sfp-on');
+
+		this.cell = {
+			topF: faces[0],
+			botF: faces[1],
+			leafT: parts[2],
+			leafB: parts[3],
+			leafTF: faces[2],
+			leafBF: faces[3],
+			// Una secuencia de placas en blanco; el último giro descubre la
+			// imagen. steps controla cuántos aletazos van antes.
+			steps: Math.max(1, this.opts.steps),
+			i: -2
+		};
+		this.blank();
+	};
+
+	function faceShows(face, on) {
+		face.classList.toggle('is-blank', !on);
+	}
+
+	PanelController.prototype.blank = function () {
+		var c = this.cell;
+		if (!c) return;
+		c.i = -2;
+		faceShows(c.topF, false);
+		faceShows(c.botF, false);
+		c.leafT.style.display = 'none';
+		c.leafB.style.display = 'none';
+	};
+
+	PanelController.prototype.settle = function () {
+		var c = this.cell;
+		this.played = true;
+		if (!c) return;
+		c.i = -1;
+		faceShows(c.topF, true);
+		faceShows(c.botF, true);
+		c.leafT.style.display = 'none';
+		c.leafB.style.display = 'none';
+	};
+
+	PanelController.prototype.play = function () {
+		if (!this.cell || reduceMotion) { this.settle(); return; }
+		this.played = true;
+		this.blank();
+		this.t0 = 0;
+		enqueue(this);
+	};
+
+	PanelController.prototype.tick = function (now) {
+		var c = this.cell;
+		if (!c) return false;
+		if (!this.t0) this.t0 = now;
+
+		var step = this.opts.step;
+		var ct = now - this.t0 - this.opts.delay;
+		if (ct < 0) return true;
+
+		var idx = Math.floor(ct / step);
+		if (idx >= c.steps) {
+			if (c.i !== -1) this.settle();
+			return false;
+		}
+
+		var last = idx === c.steps - 1;   // sólo el último giro trae la imagen
+		if (c.i !== idx) {
+			c.i = idx;
+			faceShows(c.topF, last);
+			faceShows(c.botF, false);
+			faceShows(c.leafTF, false);
+			faceShows(c.leafBF, last);
+			c.leafT.style.display = 'block';
+			c.leafB.style.display = 'block';
+			clack();
+		}
+
+		var p = (ct % step) / step;
+		if (p < 0.5) {
+			var q = p * 2;
+			c.leafT.style.transform = 'rotateX(' + (-90 * easeFall(q)) + 'deg)';
+			c.leafT.style.setProperty('--s', (q * 0.8).toFixed(3));
+			c.leafB.style.transform = 'rotateX(90deg)';
+		} else {
+			var r = (p - 0.5) * 2;
+			c.leafT.style.transform = 'rotateX(-90deg)';
+			c.leafB.style.transform = 'rotateX(' + (90 * (1 - easeSnap(r))) + 'deg)';
+			c.leafB.style.setProperty('--s', ((1 - r) * 0.65).toFixed(3));
+		}
+		return true;
+	};
+
+	PanelController.prototype.relayout = function () {};
+
+	/* ---------------------------------------------------------------------
 	   Montaje
 	   --------------------------------------------------------------------- */
 
@@ -416,8 +553,10 @@
 	var observer = null;
 
 	function mount(root) {
-		var nodes = (root || document).querySelectorAll('[data-splitflap]');
-		if (!nodes.length) return;
+		var scope = root || document;
+		var nodes = scope.querySelectorAll('[data-splitflap]');
+		var panels = scope.querySelectorAll('[data-splitflap-panel]');
+		if (!nodes.length && !panels.length) return;
 
 		if (!observer && 'IntersectionObserver' in window) {
 			observer = new IntersectionObserver(function (entries) {
@@ -430,13 +569,18 @@
 			}, { threshold: 0.25, rootMargin: '0px 0px -10% 0px' });
 		}
 
-		Array.prototype.forEach.call(nodes, function (el) {
-			if (el.__sf) return;
-			var ctrl = new Controller(el);
+		function attach(el, ctrl) {
 			el.__sf = ctrl;
 			controllers.push(ctrl);
 			if (reduceMotion || !observer) ctrl.settle();
 			else observer.observe(el);
+		}
+
+		Array.prototype.forEach.call(nodes, function (el) {
+			if (!el.__sf) attach(el, new Controller(el));
+		});
+		Array.prototype.forEach.call(panels, function (el) {
+			if (!el.__sf) attach(el, new PanelController(el));
 		});
 
 		// Red de seguridad: hasta que un titular gira, sus placas están en
