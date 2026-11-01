@@ -9,6 +9,7 @@ window.I18N_EN = {
 	'meta.description': 'Portfolio of Pedro Alejandro Molina Ortiz, Systems Engineer and backend developer based in Cúcuta, Colombia. Web development with Django and Spring Boot, databases and APIs.',
 
 	'nav.skip': 'Skip to content',
+	'nav.wordmark': 'Curriculum vitae',
 	'nav.about': 'About',
 	'nav.stack': 'Stack',
 	'nav.experience': 'Experience',
