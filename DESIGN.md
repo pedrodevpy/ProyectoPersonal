@@ -1,369 +1,252 @@
-# Ready — Style Reference
-> violet daylight workspace — a warm off-white page where a single periwinkle accent marks what matters and everything else recedes
-
-**Theme:** light
-
-Source measurements are normalized; roles and recommendations are interpreted. Font summary lists are independent, not paired by position. HTML examples are reconstructions, not source components.
-
-Ready is a light, near-monochrome marketing surface where a single periwinkle violet (#7366fe) does all the chromatic work against warm off-white (#f5f3f2) and near-black text (#333333). The hierarchy is built by two contrasting type families: GT Walsheim 700 at 56-64px with 1.0 leading for headlines, and GT America at 300-500 for everything else, marked by a distinctive 0.167em tracking that gives body copy an open, slightly technical feel. Cards and product mocks sit on generous 32px radii with one soft shadow recipe, creating a gentle floating-above-paper effect rather than hard elevation. The product itself (shown in mocks) shifts into a darker, gradient-rich mode, but the marketing canvas stays quiet and confident — let the product screenshots carry the color drama.
+# DESIGN.md — Personal Portfolio
+## Visual Identity: Red & Black Split Flat Design
 
-## Tokens — Colors
-
-| Name | Value | Token | Role |
-|------|-------|-------|------|
-| Paper White | `#ffffff` | `--color-paper-white` | Primary page background, card surfaces inside product mocks |
-| Warm Linen | `#f5f3f2` | `--color-warm-linen` | Subtle warm surface tint, nav borders, gradient fade-out color — gives the page its paper-like quality |
-| Linen Stone | `#c4c3c1` | `--color-linen-stone` | Mid neutral for muted dividers and secondary structural elements |
-| Ink | `#333333` | `--color-ink` | Primary text, dominant border color — near-black, not pure, softer on the eye |
-| Fog | `#8b8c96` | `--color-fog` | Muted text, placeholder copy, link underlines when unhovered |
-| Lavender Mist | `#d5d1f4` | `--color-lavender-mist` | Soft highlight wash behind inline highlighted phrases in headlines, pale violet surface |
-| Periwinkle | `#7366fe` | `--color-periwinkle` | Sole chromatic accent — eyebrow labels, active states, icon strokes, link hover, accent borders. The one color that earns attention |
-| Steel Violet | `#6c77b0` | `--color-steel-violet` | Secondary violet surface for muted card backgrounds and tonal variety within the violet family |
-| Dusk Gradient | `radial-gradient(circle farthest-side at 50% 100%, rgb(53, 28, 175), rgba(245, 244, 241, 0) 80%)` | `--color-dusk-gradient` | Deepest stop in the product mock gradient (radial fade from #55269c to transparent warm linen) — used only inside product UI mocks, never on the marketing surface |
+### 1. Creative Direction
 
-## Tokens — Typography
+Create a premium personal portfolio for a Systems Engineer and Full-Stack Developer.
 
-### GT Walsheim — All section and page headlines. Weight 700 at 56-64px with tight 1.0 leading gives a wide, architectural, confident voice. The custom geometric forms (rounded but precise) define the brand's headline personality · `--font-gt-walsheim`
-- **Substitute:** Inter 700 or Space Grotesk 700
-- **Weights:** 700
-- **Sizes:** 56px, 64px
-- **Line height:** 1.0
-- **Letter spacing:** normal (0)
-- **Role:** All section and page headlines. Weight 700 at 56-64px with tight 1.0 leading gives a wide, architectural, confident voice. The custom geometric forms (rounded but precise) define the brand's headline personality
+Visual concept: SPLIT FLAT MOTION DESIGN.
 
-### GT America Standard — Body, nav, labels, UI controls, everything below the headline. The signature 0.167em tracking applies across all sizes — this is the system's most distinctive typographic choice. Use 300 for body, 400 for UI/default, 500 for emphasized subheadings and nav · `--font-gt-america-standard`
-- **Substitute:** Inter or Söhne
-- **Weights:** 300, 400, 500
-- **Sizes:** 12px, 14px, 16px, 18px, 24px
-- **Line height:** 1.25 - 1.50
-- **Letter spacing:** 0.167em across all sizes (≈2px at 12px, ≈2.3px at 14px, ≈2.7px at 16px, ≈3px at 18px, ≈4px at 24px)
-- **Role:** Body, nav, labels, UI controls, everything below the headline. The signature 0.167em tracking applies across all sizes — this is the system's most distinctive typographic choice. Use 300 for body, 400 for UI/default, 500 for emphasized subheadings and nav
+The website should combine:
+- Split-screen compositions.
+- Bold editorial typography.
+- Flat geometric shapes.
+- Asymmetric layouts.
+- Strong red and black contrast.
+- Smooth scroll-based animations.
+- Creative transitions.
+- Minimalist but expressive interfaces.
 
-### Type Scale
+The visual identity must feel bold, experimental, modern and professional.
 
-| Role | Family | Weight | Size | Line Height | Letter Spacing | Token |
-|------|--------|--------|------|-------------|----------------|-------|
-| caption | — | — | 12px | 1.33 | 2px | `--text-caption` |
-| body-sm | — | — | 14px | 1.43 | 2.3px | `--text-body-sm` |
-| body | — | — | 16px | 1.5 | 2.7px | `--text-body` |
-| subheading | — | — | 18px | 1.5 | 3px | `--text-subheading` |
-| heading-sm | — | — | 24px | 1.25 | 4px | `--text-heading-sm` |
-| display | — | — | 56px | 1 | 0px | `--text-display` |
-| display-lg | — | — | 64px | 1 | 0px | `--text-display-lg` |
+Avoid generic developer templates.
 
-## Tokens — Spacing & Shapes
+### 2. Color Palette
 
-**Base unit:** 8px
+Primary colors:
 
-**Density:** spacious
+| Token | Color |
+|---|---|
+| Background | #0A0A0A |
+| Surface | #171717 |
+| Surface Secondary | #222222 |
+| Primary Red | #E32636 |
+| Bright Red | #FF4545 |
+| White | #F5F5F5 |
+| Muted | #A3A3A3 |
+| Border | #333333 |
 
-### Spacing Scale
+Light mode:
 
-| Name | Value | Token |
-|------|-------|-------|
-| 8 | 8px | `--spacing-8` |
-| 16 | 16px | `--spacing-16` |
-| 24 | 24px | `--spacing-24` |
-| 32 | 32px | `--spacing-32` |
-| 40 | 40px | `--spacing-40` |
-| 48 | 48px | `--spacing-48` |
-| 80 | 80px | `--spacing-80` |
-| 96 | 96px | `--spacing-96` |
-| 160 | 160px | `--spacing-160` |
+| Token | Color |
+|---|---|
+| Background | #F5F5F5 |
+| Surface | #FFFFFF |
+| Primary Red | #D71920 |
+| Text | #111111 |
+| Muted | #666666 |
+| Border | #DDDDDD |
 
-### Border Radius
+Red is the main brand accent. Use it strategically.
 
-| Element | Value |
-|---------|-------|
-| cards | 32px |
-| images | 32px |
-| avatars | 9999px |
-| buttons | 8-12px |
-| productMocks | 32px |
+### 3. Typography
 
-### Shadows
+Recommended fonts:
+- Headings: Space Grotesk.
+- Body: Inter.
+- Technical labels: JetBrains Mono.
 
-| Name | Value | Token |
-|------|-------|-------|
-| xl | `rgba(0, 0, 0, 0.1) 11px 11px 40px 0px` | `--shadow-xl` |
+Use oversized headings, strong weight contrasts and carefully controlled line heights.
 
-### Layout
+Hero typography should be expressive and memorable.
 
-- **Page max-width:** 1200px
-- **Section gap:** 80-96px
-- **Card padding:** 24-32px
-- **Element gap:** 16-24px
+### 4. Split Flat Layout
 
-## Components
+The core design language must use divided compositions.
 
-### Hero Headline with Highlighted Span
-**Role:** Primary page and section headline
+Desktop:
+- 50/50 split-screen sections.
+- Asymmetric 60/40 layouts.
+- Full-width color blocks.
+- Contrasting black and red surfaces.
+- Overlapping geometric elements.
+- Strong negative space.
 
-GT Walsheim 700 at 64px (page) or 56px (section), 1.0 line-height, #333333 text. One inline span wrapped in #d5d1f4 background with slight padding and 8px radius for the highlighted phrase — the visual signature of the brand.
+Mobile:
+- Convert split layouts into vertical compositions.
+- Maintain visual hierarchy.
+- Preserve the contrast between sections.
+- Avoid horizontal scrolling.
 
-### Eyebrow Label
-**Role:** Small caps category label above headlines
+### 5. Hero Section
 
-GT America 500 at 12px, uppercase, #7366fe, 0.167em letter-spacing, centered above hero. Sets up the headline with quiet chromatic punctuation.
+Create a visually striking split-screen hero.
 
-### Hero Body Paragraph
-**Role:** Subheadline / supporting copy
+LEFT:
+- Availability indicator.
+- Large headline:
+  "I BUILD DIGITAL EXPERIENCES."
+- Short introduction.
+- CTA buttons: Explore Projects / Contact Me.
+- Social media links.
 
-GT America 300 at 18px, 1.5 line-height, #333333, centered, max-width ~600px. The 0.167em tracking and light weight make it feel open, not dense.
+RIGHT:
+- Abstract geometric composition.
+- Large typography or monogram.
+- Red and black contrasting blocks.
+- Animated decorative elements.
+- Optional portrait placeholder.
 
-### Floating Product Mock Card
-**Role:** Product UI screenshot embedded in marketing sections
+The hero should feel like a creative digital identity, not a conventional resume.
 
-Product screenshot wrapped in white card, 32px border-radius, rgba(0,0,0,0.1) 11px 11px 40px shadow, no border. The card itself is invisible — the screenshot fills it edge to edge. Floating on the warm linen canvas with generous 80px+ margin above.
+### 6. Navigation
 
-### Calendar Event Card (Product UI)
-**Role:** In-app event detail card
+Minimal navigation with:
+- Personal monogram.
+- Home.
+- About.
+- Projects.
+- Experience.
+- Contact.
+- Manual theme switch.
 
-Dark surface (near-black #1a1721) with radial violet gradient from #55269c, 24px radius, generous padding, white text, avatar stack in upper right with overlapping circular 24px photos. This is where the gradient drama lives — opposite of the quiet marketing surface.
+Use a subtle active section indicator.
 
-### Metrics Table
-**Role:** Data display inside product UI
+### 7. About Section
 
-GT America 400-500 at 14px, #333333 text on white, 1px #c4c3c1 horizontal row dividers, 16px row padding. Bold first column for metric names, right-aligned numeric values. Minimal, spreadsheet-like.
+Use a split composition:
+- One side: professional biography.
+- Other side: technical philosophy and approach.
 
-### Section Heading
-**Role:** Sub-page heading below hero
+Use red typographic accents and oversized section numbers.
 
-GT Walsheim 700 at 56px, 1.0 line-height, #333333, left-aligned. The same headline family as the hero but at 56px, signaling section depth.
+### 8. Skills
 
-### Avatar Stack
-**Role:** Participant indicator in product UI
+Organize skills into:
+- Backend.
+- Frontend.
+- Databases.
+- DevOps and Tools.
 
-Three to five 24px circular photos with 4px white border, overlapping 8px horizontally. The only photography in the system — small, contained, always circular.
+Technologies:
+Python, Django, FastAPI, React, Vue.js, JavaScript, PostgreSQL, Supabase, Docker, Git and Tailwind CSS.
 
-### Nav Bar
-**Role:** Top-level navigation
+Use typographic lists and modular flat elements instead of progress bars.
 
-White background, 1px bottom border in #f5f3f2, 64px height, GT America 400 at 14px for links, 0.167em tracking, #333333 default with #7366fe on hover/active. Brand wordmark on left, account avatars on right.
+### 9. Projects
 
-## Do's and Don'ts
+Projects must be the visual centerpiece.
 
-### Do
-- Set every headline in GT Walsheim 700 at 56-64px with 1.0 line-height
-- Apply 0.167em letter-spacing to all GT America text at every size — this tracking is the system's most recognizable choice
-- Use 32px border-radius on all cards, image containers, and product mocks
-- Apply the single shadow recipe rgba(0,0,0,0.1) 11px 11px 40px to floating product mock cards only
-- Keep all body text in #333333 on #ffffff or #f5f3f2
-- Use #7366fe exclusively as the chromatic accent — eyebrow labels, active states, icon strokes, link hover
-- Space major sections 80-96px apart to maintain the breathing, spacious rhythm
-
-### Don't
-- Do not introduce additional accent colors — the system is monochromatic plus one violet
-- Do not use weight 600 or 800 — the type system uses 300/400/500/700 only
-- Do not set body text in GT Walsheim — it is headlines only
-- Do not use pure #000000 for text or borders — use #333333 for warmth
-- Do not use radii smaller than 8px on cards or images
-- Do not apply the radial violet gradient to the marketing page — it belongs only inside product UI mocks
-- Do not center-align body paragraphs wider than 640px — the open tracking needs a measure constraint
-
-## Surfaces
-
-| Level | Name | Value | Purpose |
-|-------|------|-------|---------|
-| 0 | Paper | `#ffffff` | Main page background, base canvas |
-| 1 | Warm Linen | `#f5f3f2` | Subtle warm wash for nav borders and section transitions |
-| 2 | Lavender Mist | `#d5d1f4` | Inline highlight background within headlines, soft accent surface |
-| 3 | Steel Violet | `#6c77b0` | Mid-tone violet card surface, tonal step between mist and periwinkle |
-| 4 | Periwinkle | `#7366fe` | Saturated accent surface for tags, icon fills, active states |
-
-## Elevation
-
-- **Product mock card / floating UI screenshot:** `rgba(0, 0, 0, 0.1) 11px 11px 40px 0px`
-
-## Imagery
-
-The site is UI-screenshot driven, not photography-driven. Product mocks show a dark-mode calendar app with gradient event cards, overlapping circular avatar photos, and a small embedded metrics table. Avatars are the only human imagery: tight 24px circular crops, overlapping in stacks, always 4px white-bordered. No lifestyle photography, no illustrations, no decorative graphics — the product UI IS the visual content. Mockups float on the warm linen canvas with the single soft shadow, edge-to-edge within 32px-radius frames, no inner border or chrome.
-
-## Layout
-
-Centered hero with max-width 1200px canvas, eyebrow label + massive GT Walsheim headline + short body paragraph stacked vertically and centered. Product mock cards break out below at full section width, floating with 32px radius and the soft shadow. Sections alternate between centered text blocks and left-aligned section headings with supporting product screenshots, always separated by 80-96px vertical gaps. Nav is a thin 64px top bar with brand wordmark left, user avatars right. The rhythm is: centered quiet text → large floating product visual → repeat. No sidebars, no multi-column layouts on the marketing surface — everything centers or flows left-to-right with generous breathing room.
-
-## Agent Prompt Guide
-
-**Quick Color Reference**
-- background: #ffffff
-- warm surface: #f5f3f2
-- text: #333333
-- muted text / borders: #8b8c96
-- accent: #7366fe
-- primary action: no distinct CTA color
-
-**Example Component Prompts**
-1. Hero section: #ffffff background. Eyebrow label in GT America 500 at 12px, uppercase, #7366fe, 0.167em tracking, centered. Headline in GT Walsheim 700 at 64px, 1.0 line-height, #333333, centered. One inline phrase wrapped in #d5d1f4 background with 4px vertical and 8px horizontal padding, 8px radius. Body paragraph in GT America 300 at 18px, 1.5 line-height, #333333, centered, max-width 600px.
-2. Product mock card: Product screenshot filling edge to edge, 32px border-radius, rgba(0,0,0,0.1) 11px 11px 40px shadow, no border, no padding, floating on #f5f3f2 canvas with 80px margin above and below.
-3. Section heading block: GT Walsheim 700 at 56px, 1.0 line-height, #333333, left-aligned, max-width 800px. Body in GT America 300 at 18px, 1.5 line-height, #333333, 24px top margin.
-4. Nav bar: #ffffff background, 1px bottom border in #f5f3f2, 64px height, 0 16px padding. Brand wordmark in GT America 500 at 14px, #333333. Nav links in GT America 400 at 14px, 0.167em tracking, #333333 default, #7366fe on hover.
-5. Avatar stack: Five 24px circular photos with 4px white border, overlapping 8px horizontally, aligned right. The only photographic element in the system.
-
-## Similar Brands
-
-- **Notion** — Same light spacious marketing canvas with near-black text, one soft accent color, and the habit of letting product UI screenshots carry the visual weight
-- **Pitch** — Same generous 24-32px radii, warm off-white backgrounds, and restrained single-accent approach to collaborative tool marketing
-- **Cron (Notion Calendar)** — Direct calendar-tool neighbor with similar clean light marketing surface and product-mock-driven hero sections
-- **Linear** — Same typographic discipline and tight headline-to-body relationship, though Linear skews dark — the light-mode counterpart aesthetic
-- **Mem** — Same soft, spacious, almost-paper-like background quality with muted accent restraint
-
-## Quick Start
-
-### CSS Custom Properties
-
-```css
-:root {
-  /* Colors */
-  --color-paper-white: #ffffff;
-  --color-warm-linen: #f5f3f2;
-  --color-linen-stone: #c4c3c1;
-  --color-ink: #333333;
-  --color-fog: #8b8c96;
-  --color-lavender-mist: #d5d1f4;
-  --color-periwinkle: #7366fe;
-  --color-steel-violet: #6c77b0;
-  --color-dusk-gradient: #55269c;
-  --gradient-dusk-gradient: radial-gradient(circle farthest-side at 50% 100%, rgb(53, 28, 175), rgba(245, 244, 241, 0) 80%);
-
-  /* Typography — Font Families */
-  --font-gt-walsheim: 'GT Walsheim', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-gt-america-standard: 'GT America Standard', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-
-  /* Typography — Scale */
-  --text-caption: 12px;
-  --leading-caption: 1.33;
-  --tracking-caption: 2px;
-  --text-body-sm: 14px;
-  --leading-body-sm: 1.43;
-  --tracking-body-sm: 2.3px;
-  --text-body: 16px;
-  --leading-body: 1.5;
-  --tracking-body: 2.7px;
-  --text-subheading: 18px;
-  --leading-subheading: 1.5;
-  --tracking-subheading: 3px;
-  --text-heading-sm: 24px;
-  --leading-heading-sm: 1.25;
-  --tracking-heading-sm: 4px;
-  --text-display: 56px;
-  --leading-display: 1;
-  --tracking-display: 0px;
-  --text-display-lg: 64px;
-  --leading-display-lg: 1;
-  --tracking-display-lg: 0px;
-
-  /* Typography — Weights */
-  --font-weight-light: 300;
-  --font-weight-regular: 400;
-  --font-weight-medium: 500;
-  --font-weight-bold: 700;
-
-  /* Spacing */
-  --spacing-unit: 8px;
-  --spacing-8: 8px;
-  --spacing-16: 16px;
-  --spacing-24: 24px;
-  --spacing-32: 32px;
-  --spacing-40: 40px;
-  --spacing-48: 48px;
-  --spacing-80: 80px;
-  --spacing-96: 96px;
-  --spacing-160: 160px;
-
-  /* Layout */
-  --page-max-width: 1200px;
-  --section-gap: 80-96px;
-  --card-padding: 24-32px;
-  --element-gap: 16-24px;
-
-  /* Border Radius */
-  --radius-lg: 8px;
-  --radius-xl: 12px;
-  --radius-2xl: 16px;
-  --radius-3xl: 24px;
-  --radius-3xl-2: 32px;
-
-  /* Named Radii */
-  --radius-cards: 32px;
-  --radius-images: 32px;
-  --radius-avatars: 9999px;
-  --radius-buttons: 8-12px;
-  --radius-productmocks: 32px;
-
-  /* Shadows */
-  --shadow-xl: rgba(0, 0, 0, 0.1) 11px 11px 40px 0px;
-
-  /* Surfaces */
-  --surface-paper: #ffffff;
-  --surface-warm-linen: #f5f3f2;
-  --surface-lavender-mist: #d5d1f4;
-  --surface-steel-violet: #6c77b0;
-  --surface-periwinkle: #7366fe;
-}
-```
-
-### Tailwind v4
-
-```css
-@theme {
-  /* Colors */
-  --color-paper-white: #ffffff;
-  --color-warm-linen: #f5f3f2;
-  --color-linen-stone: #c4c3c1;
-  --color-ink: #333333;
-  --color-fog: #8b8c96;
-  --color-lavender-mist: #d5d1f4;
-  --color-periwinkle: #7366fe;
-  --color-steel-violet: #6c77b0;
-  --color-dusk-gradient: #55269c;
-
-  /* Typography */
-  --font-gt-walsheim: 'GT Walsheim', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-gt-america-standard: 'GT America Standard', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-
-  /* Typography — Scale */
-  --text-caption: 12px;
-  --leading-caption: 1.33;
-  --tracking-caption: 2px;
-  --text-body-sm: 14px;
-  --leading-body-sm: 1.43;
-  --tracking-body-sm: 2.3px;
-  --text-body: 16px;
-  --leading-body: 1.5;
-  --tracking-body: 2.7px;
-  --text-subheading: 18px;
-  --leading-subheading: 1.5;
-  --tracking-subheading: 3px;
-  --text-heading-sm: 24px;
-  --leading-heading-sm: 1.25;
-  --tracking-heading-sm: 4px;
-  --text-display: 56px;
-  --leading-display: 1;
-  --tracking-display: 0px;
-  --text-display-lg: 64px;
-  --leading-display-lg: 1;
-  --tracking-display-lg: 0px;
-
-  /* Spacing */
-  --spacing-8: 8px;
-  --spacing-16: 16px;
-  --spacing-24: 24px;
-  --spacing-32: 32px;
-  --spacing-40: 40px;
-  --spacing-48: 48px;
-  --spacing-80: 80px;
-  --spacing-96: 96px;
-  --spacing-160: 160px;
-
-  /* Border Radius */
-  --radius-lg: 8px;
-  --radius-xl: 12px;
-  --radius-2xl: 16px;
-  --radius-3xl: 24px;
-  --radius-3xl-2: 32px;
-
-  /* Shadows */
-  --shadow-xl: rgba(0, 0, 0, 0.1) 11px 11px 40px 0px;
-}
-```
+Use asymmetric layouts and large project previews.
+
+Initial projects:
+- PEVLYN.
+- Clínica Daniel Rivera.
+- AtmosferaSafe.
+- IngeniaLink.
+
+Each project should contain:
+- Name.
+- Description.
+- Category.
+- Technology stack.
+- Visual preview.
+- Repository or live link when available.
+
+Use different card proportions to avoid repetitive grids.
+
+### 10. Animation System
+
+Animation is a fundamental part of the design.
+
+Implement:
+
+A. Hero entrance:
+- Headline reveals line by line.
+- Red geometric blocks slide into position.
+- Subtle opacity transitions.
+- Staggered introduction of buttons and metadata.
+
+B. Scroll animations:
+- Sections reveal progressively.
+- Text enters with subtle vertical movement.
+- Project previews reveal through clip-path transitions.
+- Decorative geometric elements move subtly.
+
+C. Split transitions:
+- Use opposing movement directions for adjacent content.
+- Use red and black panels that slide or reveal content.
+- Create transitions between visual sections without obstructing navigation.
+
+D. Hover interactions:
+- Project cards subtly shift.
+- Red accent lines expand.
+- Buttons have smooth color transitions.
+- Links display animated indicators.
+
+E. Navigation:
+- Smooth scrolling.
+- Animated active indicators.
+- Subtle menu transitions on mobile.
+
+Use Framer Motion or Motion where appropriate.
+
+Use Intersection Observer when useful.
+
+Respect prefers-reduced-motion.
+
+Avoid excessive parallax, constant movement and distracting effects.
+
+### 11. Theme System
+
+Implement a manual light/dark mode toggle.
+
+Dark mode is the default visual experience.
+
+The theme switch must be functional and preserve the selected theme between visits.
+
+Both themes must maintain the red and black brand identity.
+
+### 12. Responsive Design
+
+Support:
+- Desktop: 1440px+.
+- Laptop: 1024px.
+- Tablet: 768px.
+- Mobile: 320px–767px.
+
+Ensure readable text, adequate touch targets and no horizontal overflow.
+
+### 13. Technical Architecture
+
+Preferred stack:
+- React.
+- TypeScript.
+- Tailwind CSS.
+- Motion / Framer Motion.
+- Lucide Icons.
+
+Use:
+- Reusable components.
+- Centralized project data.
+- Design tokens.
+- Modular sections.
+- Semantic HTML.
+
+### 14. Final Quality Standard
+
+The final website must feel like an independent creative developer brand.
+
+It should be:
+- Bold.
+- Premium.
+- Minimalist.
+- Technological.
+- Dynamic.
+- Memorable.
+
+Core principle:
+
+BLACK CREATES THE STRUCTURE.
+RED CREATES THE IDENTITY.
+MOTION CREATES THE EXPERIENCE.

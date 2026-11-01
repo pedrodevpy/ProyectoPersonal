@@ -7,8 +7,9 @@
 	- Tema claro/oscuro (persistente)
 	- Idioma ES/EN (persistente)
 	- Menú móvil
-	- Header con sombra al hacer scroll + sección activa
-	- Animaciones de entrada (IntersectionObserver)
+	- Header con filete al hacer scroll + sección activa
+	- Sistema de revelado al hacer scroll (IntersectionObserver), con la
+	  entrada del hero disparada al terminar la carga.
 */
 
 (function () {
@@ -21,11 +22,6 @@
 		set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
 	};
 
-	// Quita el bloqueo de animaciones tras la carga inicial.
-	window.addEventListener('load', function () {
-		window.setTimeout(function () { body.classList.remove('is-preload'); }, 100);
-	});
-
 	/* ---------------------------------------------------------------------
 	   Tema
 	   --------------------------------------------------------------------- */
@@ -35,7 +31,7 @@
 
 	function applyTheme(theme) {
 		root.setAttribute('data-theme', theme);
-		if (themeMeta) themeMeta.setAttribute('content', theme === 'light' ? '#ffffff' : '#0a0a0b');
+		if (themeMeta) themeMeta.setAttribute('content', theme === 'light' ? '#f5f5f5' : '#0a0a0a');
 		if (themeToggle) {
 			var isEn = root.lang === 'en';
 			themeToggle.setAttribute('aria-label', theme === 'light'
@@ -170,13 +166,26 @@
 	}
 
 	/* ---------------------------------------------------------------------
-	   Animaciones de entrada
+	   Revelado al entrar en pantalla
+
+	   El bloqueo de animaciones (.is-preload) se levanta al terminar la
+	   carga y el observador arranca un fotograma después: así el hero,
+	   que ya está en pantalla, también entra animado en vez de aparecer
+	   con las transiciones todavía congeladas.
 	   --------------------------------------------------------------------- */
 
-	var reveals = document.querySelectorAll('.reveal');
+	var reveals = document.querySelectorAll('.reveal, .reveal-clip, .reveal-lines, .hero__art');
 	var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-	if (!reduceMotion && 'IntersectionObserver' in window) {
+	function showAll() {
+		reveals.forEach(function (el) { el.classList.add('is-visible'); });
+	}
+
+	function startReveals() {
+		if (reduceMotion || !('IntersectionObserver' in window)) {
+			showAll();
+			return;
+		}
 		var io = new IntersectionObserver(function (entries) {
 			entries.forEach(function (entry) {
 				if (entry.isIntersecting) {
@@ -184,11 +193,18 @@
 					io.unobserve(entry.target);
 				}
 			});
-		}, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+		}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
 		reveals.forEach(function (el) { io.observe(el); });
-	} else {
-		reveals.forEach(function (el) { el.classList.add('is-visible'); });
 	}
+
+	function unlock() {
+		body.classList.remove('is-preload');
+		// Siguiente fotograma: las transiciones ya están activas.
+		window.requestAnimationFrame(startReveals);
+	}
+
+	if (document.readyState === 'complete') window.requestAnimationFrame(unlock);
+	else window.addEventListener('load', function () { window.requestAnimationFrame(unlock); });
 
 	/* ---------------------------------------------------------------------
 	   Año del footer
