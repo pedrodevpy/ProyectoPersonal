@@ -5,8 +5,8 @@
 */
 
 window.I18N_EN = {
-	'meta.title': 'Pedro Molina · Backend Developer',
-	'meta.description': 'Portfolio of Pedro Alejandro Molina Ortiz, Systems Engineer and backend developer based in Cúcuta, Colombia. Web development with Django and Spring Boot, databases and APIs.',
+	'meta.title': 'Pedro Molina · Full-Stack Developer',
+	'meta.description': 'Portfolio of Pedro Alejandro Molina Ortiz, full-stack developer and Systems Engineering student based in Cúcuta, Colombia. Web applications with Django, Spring Boot, React and Next.js.',
 
 	'nav.skip': 'Skip to content',
 	'nav.wordmark': 'Curriculum vitae',
@@ -22,8 +22,8 @@ window.I18N_EN = {
 	'hero.l1': 'I build',
 	'hero.l2': 'Digital',
 	'hero.l3': 'Experiences.',
-	'hero.title': 'Systems Engineer · Backend Developer',
-	'hero.lead': 'Web development with Django and Spring Boot. I build functional, user-focused digital solutions with an emphasis on backend, data and APIs.',
+	'hero.title': 'Full-Stack Developer · Systems Engineering Student',
+	'hero.lead': 'I develop end-to-end web applications with Django, Spring Boot, React and Next.js. I build functional, user-focused digital solutions, from the data model to the interface.',
 	'hero.cta1': 'Explore projects',
 	'hero.cta2': 'Contact me',
 	'hero.art': 'Full-Stack Developer',
@@ -87,6 +87,16 @@ window.I18N_EN = {
 	'proj.5.desc': 'B2B SaaS platform where each business manages its services, its team and its schedule, and its clients book on their own from a public link. Decoupled architecture between a Django REST Framework API and a Next.js 15 frontend, with strict per-tenant data isolation and Row Level Security.',
 	'proj.5.role': 'Full-stack developer: architecture, API, data model and interface',
 	'proj.5.hl': 'Availability and booking conflict engine built on GiST exclusion constraints (btree_gist) in PostgreSQL, removing race conditions and guaranteeing zero overlaps at the database level. Layered architecture with a Service-Selector pattern separating business logic from HTTP controllers, backed by more than 150 automated tests across unit, integration and isolation suites. Interface with Server and Client Components, interactive onboarding, public booking through cryptographically signed links and transactional email via Resend.',
+	'proj.6.cat': 'Own product · Learning platform · Pilot version',
+	'proj.6.sub': 'Hands-on artificial intelligence training — academy.pevlyn.com',
+	'proj.6.desc': 'Course platform where people learn artificial intelligence by building projects. It brings together a five-module main track, from machine learning basics to a RAG assistant, and two Creative Lab electives: AI video creation and content marketing.',
+	'proj.6.role': 'Full-stack developer: API, data model, interface and certificates',
+	'proj.6.hl': 'Django REST Framework API decoupled from a Next.js 16 frontend. Assessments are graded on the server, and correct answers never leave the API before submission. Progress, attempts and projects isolated per student. Certificates issued only once lessons, assessments and project are complete, with a public verification code.',
+	'proj.8.cat': 'Own product · Event SaaS · On hold',
+	'proj.8.sub': 'Interactive digital invitations — evora.pevlyn.com',
+	'proj.8.desc': 'Platform for creating digital invitations for weddings, quinceañeras, birthdays and christenings. Each guest gets a personalized link on WhatsApp, opens an animated envelope and confirms attendance from their phone. Development is currently on hold.',
+	'proj.8.role': 'Full-stack developer: database, public invitation and host dashboard',
+	'proj.8.hl': 'Next.js 16 on Supabase, with Row Level Security so each host can only access their own events. Unique links with random tokens. Invitation with an animated envelope, music, countdown, map and RSVP, plus a dashboard with CSV guest import. More than 200 automated tests across unit, integration and end-to-end suites.',
 	'proj.1.cat': 'Full-stack · Clinical system · In production',
 	'proj.1.sub': 'Physiotherapy, aesthetics and wellness — Cúcuta',
 	'proj.1.desc': 'Public website and integrated management system for the clinic. Patients browse the services and book an appointment online with no sign-up, while the team signs in to a backend that manages patients, services, appointments and medical records, keeping each patient history in one place instead of scattered across chats and paper.',
